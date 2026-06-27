@@ -1,0 +1,11 @@
+# Artefatos de build catkin
+build/
+devel/
+install/
+__pycache__/
+*.pyc
+
+# Editor
+.vscode/
+
+

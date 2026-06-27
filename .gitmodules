@@ -1,0 +1,4 @@
+[submodule "lar_gazebo"]
+	path = lar_gazebo
+	url = https://github.com/lar-deeufba/lar_gazebo.git
+	branch = noetic

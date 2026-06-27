@@ -1,0 +1,6 @@
+=== Métricas EKF (filtered x ground truth) ===
+Config               RMSE (m)     Erro final (m)   RMSE yaw (°)
+-----------------------------------------------------------------
+Odom only            1.1667       2.1803           48.97
+Odom + IMU           0.3734       0.1362           0.47
+Odom + IMU + GPS     0.0611       0.0009           0.44

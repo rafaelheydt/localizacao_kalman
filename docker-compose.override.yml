@@ -1,0 +1,41 @@
+services:
+  lar_gazebo:
+    build:
+      context: ./lar_gazebo
+      dockerfile: docker/Dockerfile.noetic
+    image: lar-gazebo:noetic
+
+  ekf_lab:
+    build:
+      context: .
+      dockerfile: Dockerfile.ekf
+    image: ekf-localization:noetic
+    container_name: ekf_lab
+    network_mode: host
+    ipc: host
+    privileged: true
+    depends_on:
+      - lar_gazebo
+    environment:
+      DISPLAY: ${DISPLAY}
+      QT_X11_NO_MITSHM: "1"
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+      XDG_RUNTIME_DIR: /tmp/runtime-ros
+    volumes:
+      - .:/ws/src/ekf_localization_comparison:rw
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${HOME}/.gazebo:/home/ros/.gazebo:rw
+      - /dev/dri:/dev/dri
+      - ./results:/ws/src/ekf_localization_comparison/results:rw
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    working_dir: /ws
+    stdin_open: true
+    tty: true
+    command: bash

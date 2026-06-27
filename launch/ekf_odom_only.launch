@@ -1,0 +1,25 @@
+<launch>
+  <arg name="bag" default="$(find ekf_localization_comparison)/results/experiment.bag"/>
+
+  <param name="/use_sim_time" value="true"/>
+
+  <!-- Reproduz a bag com clock de simulação -->
+  <node name="rosbag_play" pkg="rosbag" type="play"
+        args="--clock $(arg bag)" output="screen"/>
+
+  <!-- EKF: somente odometria -->
+  <group ns="ekf_odom_only">
+    <node name="ekf_localization_node" pkg="robot_localization"
+          type="ekf_localization_node" output="screen" clear_params="true">
+      <rosparam command="load"
+                file="$(find ekf_localization_comparison)/config/ekf_odom_only.yaml"/>
+    </node>
+  </group>
+
+  <!-- Grava saída do EKF e ground truth -->
+  <node name="rosbag_record" pkg="rosbag" type="record"
+        args="-O $(find ekf_localization_comparison)/results/odom_only/result.bag
+              /ekf_odom_only/odometry/filtered
+              /gazebo_ground_truth/odom"
+        output="screen"/>
+</launch>
